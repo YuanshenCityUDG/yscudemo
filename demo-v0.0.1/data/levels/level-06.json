@@ -1,0 +1,12 @@
+{
+  "id": 6,
+  "name": "双酯收尾",
+  "target": "diethylOxalate",
+  "minSteps": 2,
+  "board": [
+    { "substanceId": "oxalicAcid", "count": 1, "role": "reactant" },
+    { "substanceId": "ethanol", "count": 2, "role": "reactant" },
+    { "substanceId": "acetaldehyde", "count": 1, "role": "distractor" },
+    { "substanceId": "bromoethane", "count": 1, "role": "distractor" }
+  ]
+}

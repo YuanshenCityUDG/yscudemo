@@ -1,0 +1,63 @@
+{
+  "reactionTypes": ["取代", "加成", "消去", "氧化", "还原", "酯化", "水解", "缩聚", "加聚"],
+  "groupLabels": {
+    "-OH": "羟基",
+    "-COOH": "羧基",
+    "-CHO": "醛基",
+    "-Br": "溴原子",
+    "-COO-": "酯基",
+    "C=C": "碳碳双键",
+    "O2": "O₂",
+    "H2O": "H₂O"
+  },
+  "reactions": [
+    {
+      "id": "ester_ethanol_aceticAcid",
+      "type": "酯化",
+      "groupPair": ["-OH", "-COOH"],
+      "reactants": ["ethanol", "aceticAcid"],
+      "product": "ethylAcetate",
+      "conditionNote": "浓硫酸、加热"
+    },
+    {
+      "id": "ester_ethanol_oxalicAcid",
+      "type": "酯化",
+      "groupPair": ["-OH", "-COOH"],
+      "reactants": ["ethanol", "oxalicAcid"],
+      "product": "monoethylOxalate",
+      "conditionNote": "浓硫酸、加热"
+    },
+    {
+      "id": "ester_ethanol_monoethylOxalate",
+      "type": "酯化",
+      "groupPair": ["-OH", "-COOH"],
+      "reactants": ["ethanol", "monoethylOxalate"],
+      "product": "diethylOxalate",
+      "conditionNote": "浓硫酸、加热"
+    },
+    {
+      "id": "oxidize_ethanol",
+      "type": "氧化",
+      "groupPair": ["-OH", "O2"],
+      "reactants": ["ethanol", "oxygen"],
+      "product": "acetaldehyde",
+      "conditionNote": "Cu 催化、加热"
+    },
+    {
+      "id": "oxidize_acetaldehyde",
+      "type": "氧化",
+      "groupPair": ["-CHO", "O2"],
+      "reactants": ["acetaldehyde", "oxygen"],
+      "product": "aceticAcid",
+      "conditionNote": "催化剂、加热"
+    },
+    {
+      "id": "hydrate_ethylene",
+      "type": "加成",
+      "groupPair": ["C=C", "H2O"],
+      "reactants": ["ethylene", "water"],
+      "product": "ethanol",
+      "conditionNote": "催化剂、加热加压"
+    }
+  ]
+}

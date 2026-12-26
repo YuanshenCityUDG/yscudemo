@@ -1,0 +1,12 @@
+{
+  "id": 2,
+  "name": "成酯·识干扰",
+  "target": "ethylAcetate",
+  "minSteps": 1,
+  "board": [
+    { "substanceId": "ethanol", "count": 1, "role": "reactant" },
+    { "substanceId": "aceticAcid", "count": 1, "role": "reactant" },
+    { "substanceId": "acetaldehyde", "count": 1, "role": "distractor" },
+    { "substanceId": "bromoethane", "count": 1, "role": "distractor" }
+  ]
+}

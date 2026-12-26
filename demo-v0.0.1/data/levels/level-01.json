@@ -1,0 +1,10 @@
+{
+  "id": 1,
+  "name": "一步成酯",
+  "target": "ethylAcetate",
+  "minSteps": 1,
+  "board": [
+    { "substanceId": "ethanol", "count": 1, "role": "reactant" },
+    { "substanceId": "aceticAcid", "count": 1, "role": "reactant" }
+  ]
+}

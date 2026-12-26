@@ -1,0 +1,10 @@
+{
+  "levels": [
+    { "id": 1, "file": "level-01.json", "name": "一步成酯", "target": "ethylAcetate", "minSteps": 1 },
+    { "id": 2, "file": "level-02.json", "name": "成酯·识干扰", "target": "ethylAcetate", "minSteps": 1 },
+    { "id": 3, "file": "level-03.json", "name": "两步氧化", "target": "aceticAcid", "minSteps": 2 },
+    { "id": 4, "file": "level-04.json", "name": "三步成酯", "target": "ethylAcetate", "minSteps": 3 },
+    { "id": 5, "file": "level-05.json", "name": "四步成酯", "target": "ethylAcetate", "minSteps": 4 },
+    { "id": 6, "file": "level-06.json", "name": "双酯收尾", "target": "diethylOxalate", "minSteps": 2 }
+  ]
+}

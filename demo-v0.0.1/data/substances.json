@@ -1,0 +1,114 @@
+{
+  "substances": [
+    {
+      "id": "ethanol",
+      "name": "乙醇",
+      "formula": "CH3CH2OH",
+      "structure": "CH3CH2[OH]",
+      "category": "醇",
+      "functionalGroups": ["-OH"],
+      "carbonCount": 2,
+      "isVirtual": false
+    },
+    {
+      "id": "aceticAcid",
+      "name": "乙酸",
+      "formula": "CH3COOH",
+      "structure": "CH3[COOH]",
+      "category": "羧酸",
+      "functionalGroups": ["-COOH"],
+      "carbonCount": 2,
+      "isVirtual": false
+    },
+    {
+      "id": "acetaldehyde",
+      "name": "乙醛",
+      "formula": "CH3CHO",
+      "structure": "CH3[CHO]",
+      "category": "醛",
+      "functionalGroups": ["-CHO"],
+      "carbonCount": 2,
+      "isVirtual": false
+    },
+    {
+      "id": "bromoethane",
+      "name": "溴乙烷",
+      "formula": "CH3CH2Br",
+      "structure": "CH3CH2[Br]",
+      "category": "卤代烃",
+      "functionalGroups": ["-Br"],
+      "carbonCount": 2,
+      "isVirtual": false
+    },
+    {
+      "id": "ethylAcetate",
+      "name": "乙酸乙酯",
+      "formula": "CH3COOCH2CH3",
+      "structure": "CH3[COO]CH2CH3",
+      "category": "酯",
+      "functionalGroups": ["-COO-"],
+      "carbonCount": 4,
+      "isVirtual": false
+    },
+    {
+      "id": "ethylene",
+      "name": "乙烯",
+      "formula": "CH2=CH2",
+      "structure": "[CH2=CH2]",
+      "category": "烯烃",
+      "functionalGroups": ["C=C"],
+      "carbonCount": 2,
+      "isVirtual": false
+    },
+    {
+      "id": "oxalicAcid",
+      "name": "乙二酸",
+      "formula": "HOOC-COOH",
+      "structure": "[HOOC]-[COOH]",
+      "category": "二元羧酸",
+      "functionalGroups": ["-COOH", "-COOH"],
+      "carbonCount": 2,
+      "isVirtual": false
+    },
+    {
+      "id": "monoethylOxalate",
+      "name": "乙二酸单乙酯",
+      "formula": "HOOC-COOCH2CH3",
+      "structure": "[HOOC]-[COO]CH2CH3",
+      "category": "酯／羧酸",
+      "functionalGroups": ["-COOH", "-COO-"],
+      "carbonCount": 4,
+      "isVirtual": false
+    },
+    {
+      "id": "diethylOxalate",
+      "name": "乙二酸二乙酯",
+      "formula": "C2H5OOC-COOC2H5",
+      "structure": "C2H5[OOC]-[COOC2H5]",
+      "category": "酯",
+      "functionalGroups": ["-COO-", "-COO-"],
+      "carbonCount": 6,
+      "isVirtual": false
+    },
+    {
+      "id": "oxygen",
+      "name": "氧气",
+      "formula": "O2",
+      "structure": "[O2]",
+      "category": "虚拟位点",
+      "functionalGroups": ["O2"],
+      "carbonCount": 0,
+      "isVirtual": true
+    },
+    {
+      "id": "water",
+      "name": "水",
+      "formula": "H2O",
+      "structure": "[H2O]",
+      "category": "虚拟位点",
+      "functionalGroups": ["H2O"],
+      "carbonCount": 0,
+      "isVirtual": true
+    }
+  ]
+}

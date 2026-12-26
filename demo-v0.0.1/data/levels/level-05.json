@@ -1,0 +1,12 @@
+{
+  "id": 5,
+  "name": "四步成酯",
+  "target": "ethylAcetate",
+  "minSteps": 4,
+  "board": [
+    { "substanceId": "ethylene", "count": 1, "role": "reactant" },
+    { "substanceId": "water", "count": 1, "role": "reactant" },
+    { "substanceId": "oxygen", "count": 1, "role": "reactant" },
+    { "substanceId": "ethanol", "count": 1, "role": "reactant" }
+  ]
+}
