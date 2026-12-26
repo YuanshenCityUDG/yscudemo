@@ -335,7 +335,7 @@ function createEmptyState() {
     selection: [],
     steps: [],
     history: [],
-    feedback: { type: "neutral", title: "先选择一个反应位点", text: "点击结构式中浅绿色高亮的区域，开始这一步反应。" },
+    feedback: { type: "neutral", title: "先选择一个反应位点", text: "点击结构式中浅蓝色高亮的区域，开始这一步反应。" },
     lastProductUid: null
   };
 }
@@ -544,7 +544,7 @@ function selectSite(uid, siteId) {
   const existingIndex = state.selection.findIndex(item => item.uid === uid && item.siteId === siteId);
   if (existingIndex >= 0) {
     state.selection.splice(existingIndex, 1);
-    setFeedback("neutral", state.selection.length ? "再选一个官能团或关键键" : "先选择一个反应位点", state.selection.length ? "可以在同一分子内选择，也可以选择另一个分子。" : "点击结构式中浅绿色高亮的区域，开始这一步反应。");
+    setFeedback("neutral", state.selection.length ? "再选一个官能团或关键键" : "先选择一个反应位点", state.selection.length ? "可以在同一分子内选择，也可以选择另一个分子。" : "点击结构式中浅蓝色高亮的区域，开始这一步反应。");
     renderGame();
     return;
   }
@@ -572,7 +572,7 @@ function selectSite(uid, siteId) {
 
 function clearSelection(message = true) {
   state.selection = [];
-  if (message) setFeedback("neutral", "先选择一个反应位点", "点击结构式中浅绿色高亮的区域，开始这一步反应。");
+  if (message) setFeedback("neutral", "先选择一个反应位点", "点击结构式中浅蓝色高亮的区域，开始这一步反应。");
   renderGame();
 }
 

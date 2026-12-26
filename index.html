@@ -4,38 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="面向高二有机化学的多起点合成闯关练习。选择两个反应位点，判断反应类型，亲手完成合成路线。">
-  <meta name="theme-color" content="#04070f">
+  <meta name="theme-color" content="#b7e0f6">
   <title>键合 · 有机合成闯关</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a1830'/%3E%3Cpath d='M11 13 20 8l9 5v11l-9 5-9-5V13Z' fill='none' stroke='%233fe0d0' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232d4c72'/%3E%3Cpath d='M11 13 20 8l9 5v11l-9 5-9-5V13Z' fill='none' stroke='%2372daff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/ba.css">
+  <link rel="stylesheet" href="assets/ba-variants.css">
+  <link rel="stylesheet" href="assets/ba-cursors.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="ba-theme ba-shell">
   <div class="bg-layer" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="bg-glow"></div>
     <div id="bg-bonds" class="bg-bonds"></div>
   </div>
 
-  <header class="site-header">
-    <button class="brand" id="home-button" type="button" aria-label="返回关卡地图">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none">
-          <path d="M11 12.5 20 7l9 5.5v10L20 28l-9-5.5v-10Z" stroke="currentColor" stroke-width="1.8"/>
-          <circle cx="11" cy="12.5" r="3.2" fill="currentColor"/>
-          <circle cx="29" cy="22.5" r="3.2" fill="currentColor"/>
-          <path d="m14 24 12-12" stroke="currentColor" stroke-width="1.8"/>
+  <header class="ba-topbar site-header">
+    <button class="brand" id="home-button" type="button" aria-label="键合 · 有机合成闯关 · 返回关卡地图">
+      <span class="ba-brand-title" aria-hidden="true">
+        <svg viewBox="0 0 285 250" role="img" aria-label="键合" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="160" y="170" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="84" font-weight="800" text-anchor="end" fill="#128AFA" transform="matrix(1 0 -0.4 1 0 0)">键</text>
+          <image href="assets/brand/halo.png" x="20" y="0" width="250" height="250"/>
+          <text x="160" y="170" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="84" font-weight="800" text-anchor="start" fill="#2B2B2B" transform="matrix(1 0 -0.4 1 0 0)">合</text>
+          <image href="assets/brand/cross.png" x="20" y="0" width="250" height="250"/>
         </svg>
       </span>
-      <span><strong>键合</strong><small>ORGANIC LAB</small></span>
+      <span class="brand-copy"><small>ORGANIC LAB · 有机合成闯关</small></span>
     </button>
     <div class="header-right">
       <div class="header-tags" aria-label="产品特点">
-        <span>高二 · 选修有机</span>
+        <span class="ba-tag">高二 · 选修有机</span>
         <span class="calm-tag"><i></i>自主探索，不计时</span>
       </div>
       <div class="audio-controls" aria-label="声音控制">
-        <button id="music-toggle" class="audio-toggle" type="button" aria-pressed="true" title="开关背景音乐">音乐</button>
-        <button id="sfx-toggle" class="audio-toggle" type="button" aria-pressed="true" title="开关界面音效">音效</button>
+        <button id="music-toggle" class="audio-toggle ba-button ba-button--sm ba-button--toggle" type="button" aria-pressed="true" title="开关背景音乐">音乐</button>
+        <button id="sfx-toggle" class="audio-toggle ba-button ba-button--sm ba-button--toggle" type="button" aria-pressed="true" title="开关界面音效">音效</button>
       </div>
     </div>
   </header>
@@ -48,7 +49,7 @@
           <h1>让每一次成键，<br><em>都由你决定。</em></h1>
           <p class="hero-description">不背现成路线。观察结构、选择两个反应位点，<br class="desktop-break">判断反应类型，把原料一步步变成目标产物。</p>
           <div class="hero-actions">
-            <button id="continue-button" class="primary-button" type="button">开始第一关<span aria-hidden="true">→</span></button>
+            <button id="continue-button" class="primary-button ba-button ba-button--card" type="button">开始第一关<span aria-hidden="true">→</span></button>
             <span id="progress-copy">已完成 0 / 8 关</span>
           </div>
         </div>
@@ -64,7 +65,10 @@
       </div>
 
       <div class="level-heading">
-        <div><p class="eyebrow">CHAPTER MAP</p><h2>合成练习册</h2></div>
+        <div>
+          <p class="eyebrow">CHAPTER MAP</p>
+          <h2 class="ba-section-title">合成练习册</h2>
+        </div>
         <p>逐关解锁 · 可重复练习 · 只记录成功步数</p>
       </div>
       <div id="level-grid" class="level-grid"></div>
@@ -112,7 +116,7 @@
           </div>
           <div id="feedback" class="feedback neutral" role="status" aria-live="polite">
             <span class="feedback-icon">i</span>
-            <div><strong id="feedback-title">先选择一个反应位点</strong><p id="feedback-text">点击结构式中浅绿色高亮的区域，开始这一步反应。</p></div>
+            <div><strong id="feedback-title">先选择一个反应位点</strong><p id="feedback-text">点击结构式中浅蓝色高亮的区域，开始这一步反应。</p></div>
           </div>
           <div id="molecule-board" class="molecule-board"></div>
           <div class="board-footnote"><span>高亮区域 = 可选择的官能团／关键键</span><span>副产物与产率不展开</span></div>
@@ -130,40 +134,63 @@
     </section>
   </main>
 
-  <dialog id="start-dialog" class="lab-dialog">
-    <button class="dialog-close" data-close="start-dialog" type="button" aria-label="关闭">×</button>
-    <p class="eyebrow" id="start-kicker"></p>
-    <h2 id="start-title"></h2>
-    <p id="start-description" class="dialog-description"></p>
-    <div class="dialog-target"><span>本关目标</span><strong id="start-target-name"></strong><div id="start-target-structure"></div></div>
-    <p class="start-choice-label">选择合成起点</p>
-    <div id="start-options" class="start-options"></div>
-  </dialog>
-
-  <dialog id="win-dialog" class="lab-dialog win-dialog">
-    <div class="win-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m14 25 7 7 14-17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.5"/></svg></div>
-    <p class="eyebrow">SYNTHESIS COMPLETE</p>
-    <h2>目标产物已生成</h2>
-    <p id="win-product" class="win-product"></p>
-    <p id="win-copy" class="dialog-description"></p>
-    <div class="win-actions"><button id="replay-button" type="button">再练一次</button><button id="next-level-button" class="primary-button" type="button">下一关 →</button></div>
-    <button id="win-home-button" class="text-button" type="button">返回关卡地图</button>
-  </dialog>
-
-  <dialog id="dev-dialog" class="lab-dialog dev-dialog">
-    <button class="dialog-close" data-close="dev-dialog" type="button" aria-label="关闭">×</button>
-    <p class="eyebrow">DEVELOPER MODE</p>
-    <h2>关卡进度</h2>
-    <p class="dialog-description">直接改写本机保存的通关状态与步数，修改即刻生效并写入浏览器本地存储。</p>
-    <div class="dev-actions">
-      <button id="dev-complete-all" type="button">全部通关</button>
-      <button id="dev-unlock-all" type="button">全部解锁</button>
-      <button id="dev-clear-all" type="button">全部清零</button>
+  <dialog id="start-dialog" class="ba-dialog lab-dialog">
+    <header class="ba-dialog__header">
+      <h2 class="ba-heading" id="start-title"></h2>
+      <button class="ba-dialog__close" data-close="start-dialog" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="ba-dialog__body">
+      <p class="eyebrow" id="start-kicker"></p>
+      <p id="start-description" class="dialog-description"></p>
+      <div class="dialog-target"><span>本关目标</span><strong id="start-target-name"></strong><div id="start-target-structure"></div></div>
+      <p class="start-choice-label">选择合成起点</p>
+      <div id="start-options" class="start-options"></div>
     </div>
-    <div id="dev-level-list" class="dev-level-list"></div>
-    <p class="dev-hint">Ctrl + Shift + D 随时开关此面板，也可用地址后加 #dev 打开。面板不影响正常闯关记录。</p>
+  </dialog>
+
+  <dialog id="win-dialog" class="ba-dialog lab-dialog win-dialog">
+    <header class="ba-dialog__header">
+      <h2 class="ba-heading">目标产物已生成</h2>
+      <button class="ba-dialog__close" data-close="win-dialog" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="ba-dialog__body win-body">
+      <div class="win-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m14 25 7 7 14-17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.5"/></svg></div>
+      <p class="eyebrow">SYNTHESIS COMPLETE</p>
+      <p id="win-product" class="win-product"></p>
+      <p id="win-copy" class="dialog-description"></p>
+      <div class="win-actions"><button id="replay-button" type="button">再练一次</button><button id="next-level-button" class="primary-button ba-button" type="button">下一关 →</button></div>
+      <button id="win-home-button" class="text-button" type="button">返回关卡地图</button>
+    </div>
+  </dialog>
+
+  <dialog id="dev-dialog" class="ba-dialog ba-dialog--wide lab-dialog dev-dialog">
+    <header class="ba-dialog__header">
+      <h2 class="ba-heading">关卡进度</h2>
+      <button class="ba-dialog__close" data-close="dev-dialog" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="ba-dialog__body">
+      <p class="eyebrow">DEVELOPER MODE</p>
+      <p class="dialog-description">直接改写本机保存的通关状态与步数，修改即刻生效并写入浏览器本地存储。</p>
+      <div class="dev-actions">
+        <button id="dev-complete-all" type="button">全部通关</button>
+        <button id="dev-unlock-all" type="button">全部解锁</button>
+        <button id="dev-clear-all" type="button">全部清零</button>
+      </div>
+      <div id="dev-level-list" class="dev-level-list"></div>
+      <p class="dev-hint">Ctrl + Shift + D 随时开关此面板，也可用地址后加 #dev 打开。面板不影响正常闯关记录。</p>
+    </div>
   </dialog>
 
   <script src="app.js"></script>
+  <script type="module">
+    import { install } from './assets/ba-effects-upstream.js';
+    window.baEffects = install({ root: document });
+  </script>
 </body>
 </html>
