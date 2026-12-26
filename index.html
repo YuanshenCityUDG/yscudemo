@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#04070f">
   <title>键合 · 有机合成闯关</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a1830'/%3E%3Cpath d='M11 13 20 8l9 5v11l-9 5-9-5V13Z' fill='none' stroke='%233fe0d0' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
   <div class="bg-layer" aria-hidden="true">
@@ -77,6 +77,10 @@
           <div><span>03</span><h3>让产物继续反应</h3><p>成立的主产物会进入题板，成为下一步的原料。每关题板都混有多余物质，它们同样能发生反应，但多数通向死路。</p></div>
         </div>
       </details>
+
+      <!-- 扩展挂载点：排行榜、图鉴等新增模块可渲染到这里，无需改动核心文件 -->
+      <div id="extension-slot" class="extension-slot"></div>
+
       <footer class="level-footer"><span>结构按教材主产物呈现，聚合反应以链段示意。</span><button id="reset-progress" type="button">清除本地进度</button></footer>
     </section>
 
@@ -164,6 +168,23 @@
     <p class="dev-hint">Ctrl + Shift + D 随时开关此面板，也可用地址后加 #dev 打开。面板不影响正常闯关记录。</p>
   </dialog>
 
-  <script src="app.js"></script>
+  <!-- 核心模块：按依赖顺序加载 -->
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/levels.js"></script>
+  <script src="js/data/levels.js"></script>
+  <script src="js/core/progress.js"></script>
+  <script src="js/core/chemistry.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/ui/structure.js"></script>
+  <script src="js/ui/levelMap.js"></script>
+  <script src="js/ui/game.js"></script>
+  <script src="js/ui/dialogs.js"></script>
+  <script src="js/ui/devPanel.js"></script>
+  <script src="js/effects/background.js"></script>
+  <script src="js/effects/audio.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- 扩展：在 main.js 之后添加 <script> 即可，例如排行榜：
+       <script src="js/ext/leaderboard.js"></script>（使用 ChemLab.onReady 挂载） -->
 </body>
 </html>

@@ -1,0 +1,8 @@
+/* 样式入口：按用途拆分的模块化样式表，加载顺序即层叠顺序。 */
+
+@import url("base.css");
+@import url("background.css");
+@import url("landing.css");
+@import url("game.css");
+@import url("dialogs.css");
+@import url("responsive.css");
