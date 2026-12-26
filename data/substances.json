@@ -1,0 +1,15 @@
+{
+  "substances": [
+    { "id": "ethanol", "name": "乙醇", "structure": "CH3CH2OH", "category": "醇", "functionalGroups": ["hydroxyl"], "isVirtual": false },
+    { "id": "aceticAcid", "name": "乙酸", "structure": "CH3COOH", "category": "羧酸", "functionalGroups": ["carboxyl"], "isVirtual": false },
+    { "id": "acetaldehyde", "name": "乙醛", "structure": "CH3CHO", "category": "醛", "functionalGroups": ["aldehyde"], "isVirtual": false },
+    { "id": "bromoethane", "name": "溴乙烷", "structure": "CH3CH2Br", "category": "卤代烃", "functionalGroups": ["bromo"], "isVirtual": false },
+    { "id": "ethylAcetate", "name": "乙酸乙酯", "structure": "CH3COOCH2CH3", "category": "酯", "functionalGroups": ["ester"], "isVirtual": false },
+    { "id": "ethylene", "name": "乙烯", "structure": "CH2=CH2", "category": "烯烃", "functionalGroups": ["alkene"], "isVirtual": false },
+    { "id": "oxalicAcid", "name": "乙二酸", "structure": "HOOC-COOH", "category": "二元羧酸", "functionalGroups": ["carboxyl", "carboxyl"], "isVirtual": false },
+    { "id": "monoethylOxalate", "name": "乙二酸单乙酯", "structure": "HOOC-COOCH2CH3", "category": "酯/羧酸", "functionalGroups": ["carboxyl", "ester"], "isVirtual": false },
+    { "id": "diethylOxalate", "name": "乙二酸二乙酯", "structure": "CH3CH2OOC-COOCH2CH3", "category": "酯", "functionalGroups": ["ester", "ester"], "isVirtual": false },
+    { "id": "oxygen", "name": "氧气", "structure": "O2", "category": "虚拟试剂", "functionalGroups": ["oxygen"], "isVirtual": true },
+    { "id": "water", "name": "水", "structure": "H2O", "category": "虚拟试剂", "functionalGroups": ["water"], "isVirtual": true }
+  ]
+}

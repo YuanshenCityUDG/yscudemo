@@ -1,0 +1,40 @@
+{
+  "levels": [
+    { "id": 1, "name": "一步成酯", "target": "ethylAcetate",
+      "board": [
+        { "substanceId": "ethanol", "count": 1, "role": "reactant" },
+        { "substanceId": "aceticAcid", "count": 1, "role": "reactant" }
+      ], "minSteps": 1 },
+    { "id": 2, "name": "成酯·识干扰", "target": "ethylAcetate",
+      "board": [
+        { "substanceId": "ethanol", "count": 1, "role": "reactant" },
+        { "substanceId": "aceticAcid", "count": 1, "role": "reactant" },
+        { "substanceId": "acetaldehyde", "count": 1, "role": "distractor" },
+        { "substanceId": "bromoethane", "count": 1, "role": "distractor" }
+      ], "minSteps": 1 },
+    { "id": 3, "name": "两步氧化", "target": "aceticAcid",
+      "board": [
+        { "substanceId": "ethanol", "count": 1, "role": "reactant" },
+        { "substanceId": "oxygen", "count": 1, "role": "reactant" }
+      ], "minSteps": 2 },
+    { "id": 4, "name": "三步成酯", "target": "ethylAcetate",
+      "board": [
+        { "substanceId": "ethanol", "count": 2, "role": "reactant" },
+        { "substanceId": "oxygen", "count": 1, "role": "reactant" }
+      ], "minSteps": 3 },
+    { "id": 5, "name": "四步成酯", "target": "ethylAcetate",
+      "board": [
+        { "substanceId": "ethylene", "count": 1, "role": "reactant" },
+        { "substanceId": "water", "count": 1, "role": "reactant" },
+        { "substanceId": "oxygen", "count": 1, "role": "reactant" },
+        { "substanceId": "ethanol", "count": 1, "role": "reactant" }
+      ], "minSteps": 4 },
+    { "id": 6, "name": "双酯收尾", "target": "diethylOxalate",
+      "board": [
+        { "substanceId": "oxalicAcid", "count": 1, "role": "reactant" },
+        { "substanceId": "ethanol", "count": 2, "role": "reactant" },
+        { "substanceId": "acetaldehyde", "count": 1, "role": "distractor" },
+        { "substanceId": "bromoethane", "count": 1, "role": "distractor" }
+      ], "minSteps": 2 }
+  ]
+}

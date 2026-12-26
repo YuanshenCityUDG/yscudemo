@@ -1,0 +1,12 @@
+{
+  "functionalGroups": [
+    { "id": "hydroxyl", "name": "羟基", "symbol": "-OH", "kind": "terminal" },
+    { "id": "carboxyl", "name": "羧基", "symbol": "-COOH", "kind": "terminal" },
+    { "id": "aldehyde", "name": "醛基", "symbol": "-CHO", "kind": "terminal" },
+    { "id": "bromo", "name": "溴原子", "symbol": "-Br", "kind": "terminal" },
+    { "id": "ester", "name": "酯基", "symbol": "-COO-", "kind": "connecting" },
+    { "id": "alkene", "name": "碳碳双键", "symbol": "C=C", "kind": "connecting" },
+    { "id": "oxygen", "name": "氧气", "symbol": "O₂", "kind": "reagent" },
+    { "id": "water", "name": "水", "symbol": "H₂O", "kind": "reagent" }
+  ]
+}

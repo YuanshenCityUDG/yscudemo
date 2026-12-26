@@ -1,0 +1,9 @@
+{
+  "reactionTypes": ["取代", "加成", "消去", "氧化", "还原", "酯化", "水解", "缩聚", "加聚"],
+  "reactions": [
+    { "id": "esterify", "type": "酯化", "groupPair": ["hydroxyl", "carboxyl"], "transform": "esterify", "conditionNote": "浓硫酸、加热" },
+    { "id": "oxidizePrimaryAlcohol", "type": "氧化", "groupPair": ["hydroxyl", "oxygen"], "transform": "oxidizeAlcohol", "conditionNote": "Cu 催化、加热" },
+    { "id": "oxidizeAldehyde", "type": "氧化", "groupPair": ["aldehyde", "oxygen"], "transform": "oxidizeAldehyde", "conditionNote": "催化剂、加热" },
+    { "id": "hydrateAlkene", "type": "加成", "groupPair": ["alkene", "water"], "transform": "hydrateAlkene", "conditionNote": "催化剂、加热加压" }
+  ]
+}

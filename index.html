@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有机合成闯关</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <h1>有机合成闯关</h1>
+    <p class="subtitle">选两个官能团、判断反应类型，把起始分子合成目标产物。</p>
+
+    <div class="level-nav" id="level-nav"></div>
+
+    <div class="level-head">
+      <h2 id="level-name"></h2>
+      <span class="steps">已走 <span id="steps">0</span> 步</span>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" id="btn-undo">撤回上一步</button>
+      <button type="button" id="btn-restart">重新开始本关</button>
+    </div>
+
+    <div class="target">
+      <div class="target-label">目标产物</div>
+      <div id="target"></div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board-label">题板分子（点击分子下方的官能团）</div>
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="route-panel">
+      <h3>合成路线</h3>
+      <div id="route"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel">
+    <div class="panel-box">
+      <h3>这两个官能团会发生什么反应？</h3>
+      <p>选一个反应类型（含不成立的选项，选错不扣步）。</p>
+      <div class="type-list" id="type-list"></div>
+    </div>
+  </div>
+
+  <script src="data/data.js"></script>
+  <script src="scripts/dataLoader.js"></script>
+  <script src="scripts/engine.js"></script>
+  <script src="scripts/state.js"></script>
+  <script src="scripts/renderer.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
