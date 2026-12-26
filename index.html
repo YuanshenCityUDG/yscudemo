@@ -168,12 +168,22 @@
     <p class="dev-hint">Ctrl + Shift + D 随时开关此面板，也可用地址后加 #dev 打开。面板不影响正常闯关记录。</p>
   </dialog>
 
+  <dialog id="answer-dialog" class="lab-dialog answer-dialog">
+    <button class="dialog-close" data-close="answer-dialog" type="button" aria-label="关闭">×</button>
+    <p class="eyebrow" id="answer-kicker"></p>
+    <h2 id="answer-title"></h2>
+    <p id="answer-start" class="dialog-description"></p>
+    <ol id="answer-route" class="route-list"></ol>
+    <p id="answer-par" class="dialog-description answer-par"></p>
+  </dialog>
+
   <!-- 核心模块：按依赖顺序加载 -->
   <script src="js/core/namespace.js"></script>
   <script src="js/data/molecules.js"></script>
   <script src="js/data/reactions.js"></script>
   <script src="js/core/levels.js"></script>
   <script src="js/data/levels.js"></script>
+  <script src="js/data/solutions.js"></script>
   <script src="js/core/progress.js"></script>
   <script src="js/core/chemistry.js"></script>
   <script src="js/core/state.js"></script>

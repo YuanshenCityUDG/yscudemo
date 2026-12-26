@@ -16,6 +16,7 @@
         <label class="dev-check"><input type="checkbox" data-dev-complete ${completed ? "checked" : ""}> 已通关</label>
         <label class="dev-steps">步数 <input type="number" min="1" max="99" inputmode="numeric" data-dev-steps value="${steps}" ${completed ? "" : "disabled"}></label>
         <button class="dev-enter" type="button" data-dev-enter>进入</button>
+        <button class="dev-answer" type="button" data-dev-answer>答案</button>
       </div>`;
     }).join("");
 
@@ -38,6 +39,39 @@
       return;
     }
     open();
+  }
+
+  function showAnswer(index) {
+    const level = ChemLab.levels.get(index);
+    if (!level) return;
+    const solution = (ChemLab.solutions && ChemLab.solutions[level.id]) || [];
+    const byId = id => ChemLab.chemistry.reactions.find(reaction => reaction.id === id);
+
+    document.getElementById("answer-kicker").textContent = `LEVEL ${String(index + 1).padStart(2, "0")} / ${level.tag}`;
+    document.getElementById("answer-title").textContent = level.title;
+    const start = level.starts[0];
+    const startNames = start ? [...new Set(start.items.map(id => ChemLab.chemistry.moleculeName(id)))].join("、") : "";
+    document.getElementById("answer-start").textContent = `起点：${start ? start.label : "—"}（${startNames}）→ 目标：${ChemLab.chemistry.moleculeName(level.target)}`;
+
+    const list = document.getElementById("answer-route");
+    list.innerHTML = solution.map((rid, i) => {
+      const reaction = byId(rid);
+      if (!reaction) return "";
+      const product = ChemLab.utils.escapeHTML(ChemLab.chemistry.moleculeName(reaction.product));
+      const type = ChemLab.utils.escapeHTML(reaction.type);
+      const equation = ChemLab.utils.escapeHTML(reaction.equation);
+      const condition = ChemLab.utils.escapeHTML(reaction.condition);
+      return `<li class="route-step">
+        <span class="route-step-index">${i + 1}</span>
+        <div class="route-step-head"><strong>${product}</strong><span>${type}反应</span></div>
+        <p class="route-equation">${equation}</p>
+        <p class="route-condition">${condition}</p>
+      </li>`;
+    }).join("");
+    document.getElementById("answer-par").textContent = `参考路线 · 共 ${solution.length} 步`;
+
+    const dialog = document.getElementById("answer-dialog");
+    if (dialog && !dialog.open) dialog.showModal();
   }
 
   function init() {
@@ -63,11 +97,17 @@
     });
 
     list.addEventListener("click", event => {
-      const button = event.target.closest("[data-dev-enter]");
-      if (!button) return;
-      const index = Number(button.closest("[data-level]").dataset.level);
-      document.getElementById("dev-dialog").close();
-      ChemLab.ui.dialogs.openLevel(index, true);
+      const enterButton = event.target.closest("[data-dev-enter]");
+      if (enterButton) {
+        const index = Number(enterButton.closest("[data-level]").dataset.level);
+        document.getElementById("dev-dialog").close();
+        ChemLab.ui.dialogs.openLevel(index, true);
+        return;
+      }
+      const answerButton = event.target.closest("[data-dev-answer]");
+      if (answerButton) {
+        showAnswer(Number(answerButton.closest("[data-level]").dataset.level));
+      }
     });
 
     document.getElementById("dev-complete-all").addEventListener("click", () => {
