@@ -188,9 +188,9 @@
   </dialog>
 
   <script src="app.js"></script>
-  <script type="module">
-    import { install } from './assets/ba-effects-upstream.js';
-    window.baEffects = install({ root: document });
+  <script src="assets/ba-effects-bundle.js"></script>
+  <script>
+    window.baEffects = window.BAUpstreamEffects.install({ root: document });
   </script>
 </body>
 </html>
