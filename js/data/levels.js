@@ -10,7 +10,7 @@
  *   hint        "full" 前四关提前提示两个位点能否反应；"late" 后四关关闭提示
  *   par         参考步数（开发者面板默认值）
  *   description 关卡说明
- *   target      目标产物的分子 id（见 js/core/chemistry.js 的 MOLECULES）
+ *   target      目标产物的分子 id（见 js/data/molecules.js 的 ChemLab.data.molecules）
  *   starts      起点列表，items 为题板上的起始物质（可重复）
  *
  * 新增关卡：在本文件数组里追加，或新建 js/data/levels-extra.js：
