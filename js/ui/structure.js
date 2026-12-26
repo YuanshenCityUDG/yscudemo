@@ -14,7 +14,14 @@
     const molecule = ChemLab.chemistry.molecules[moleculeId];
     if (!molecule) return "";
     const content = molecule.parts.map(part => {
-      if (part.ring) return ringSVG();
+      if (part.ring) {
+        if (interactive && part.site) {
+          const site = ChemLab.chemistry.getSite(moleculeId, part.site);
+          const selected = selectedSiteIds.includes(part.site);
+          return `<button type="button" class="formula-site ring-site${selected ? " selected" : ""}" data-uid="${uid}" data-site="${escapeHTML(part.site)}" aria-pressed="${selected}" aria-label="${escapeHTML(molecule.name)}：${escapeHTML(site.label)}" title="${escapeHTML(site.label)}">${ringSVG()}</button>`;
+        }
+        return ringSVG();
+      }
       const text = escapeHTML(part.text);
       if (!part.site) return `<span class="formula-token">${text}</span>`;
       const site = ChemLab.chemistry.getSite(moleculeId, part.site);

@@ -2,7 +2,7 @@
 
 /** 本地进度：通关步数、解锁状态，写入 localStorage 并广播 progress:change。 */
 (function (ChemLab) {
-  const STORAGE_KEY = "organic-synthesis-progress-v1";
+  const STORAGE_KEY = "organic-synthesis-progress-v2";
   let data = load();
 
   function load() {

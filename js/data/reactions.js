@@ -7,7 +7,7 @@
 (function (ChemLab) {
   const data = ChemLab.data = ChemLab.data || {};
 
-  data.reactionTypes = ["取代", "加成", "消去", "氧化", "还原", "酯化", "水解", "缩聚", "加聚"];
+  data.reactionTypes = ["取代", "加成", "消去", "氧化", "还原", "酯化", "水解", "缩合", "缩聚", "加聚", "重氮化"];
 
   data.reactions = [
     {
@@ -156,6 +156,136 @@
       a: { molecule: "bromoethanol", site: "oh" }, b: { molecule: "hbr", site: "h-br" },
       product: "dibromoethane", condition: "加热",
       equation: "BrCH₂CH₂OH + HBr → BrCH₂CH₂Br"
+    },
+    {
+      id: "benzene-nitration", type: "取代", scope: "inter",
+      a: { molecule: "benzene", site: "arene" }, b: { molecule: "nitric-acid", site: "hno3" },
+      product: "nitrobenzene", condition: "浓硫酸、50–60℃",
+      equation: "C₆H₆ + HNO₃ → C₆H₅NO₂"
+    },
+    {
+      id: "benzene-chlorination", type: "取代", scope: "inter",
+      a: { molecule: "benzene", site: "arene" }, b: { molecule: "chlorine", site: "cl-cl" },
+      product: "chlorobenzene", condition: "FeCl₃ 催化",
+      equation: "C₆H₆ + Cl₂ → C₆H₅Cl"
+    },
+    {
+      id: "benzene-sulfonation", type: "取代", scope: "inter",
+      a: { molecule: "benzene", site: "arene" }, b: { molecule: "sulfuric-acid", site: "h2so4" },
+      product: "benzenesulfonic-acid", condition: "加热",
+      equation: "C₆H₆ + H₂SO₄ → C₆H₅SO₃H"
+    },
+    {
+      id: "phenol-bromination", type: "取代", scope: "inter",
+      a: { molecule: "phenol", site: "arene" }, b: { molecule: "bromine", site: "br-br" },
+      product: "tribromophenol", condition: "溴水、常温",
+      equation: "C₆H₅OH + Br₂ → C₆H₂Br₃OH"
+    },
+    {
+      id: "acetic-acid-acyl-chlorination", type: "取代", scope: "inter",
+      a: { molecule: "acetic-acid", site: "cooh" }, b: { molecule: "phosphorus-pentachloride", site: "pcl5" },
+      product: "acetyl-chloride", condition: "常温",
+      equation: "CH₃COOH + PCl₅ → CH₃COCl"
+    },
+    {
+      id: "acetyl-chloride-amination", type: "取代", scope: "inter",
+      a: { molecule: "acetyl-chloride", site: "co-cl" }, b: { molecule: "ammonia", site: "nh" },
+      product: "acetamide", condition: "常温",
+      equation: "CH₃COCl + NH₃ → CH₃CONH₂"
+    },
+    {
+      id: "acetyl-chloride-alcoholysis", type: "取代", scope: "inter",
+      a: { molecule: "acetyl-chloride", site: "co-cl" }, b: { molecule: "ethanol", site: "oh" },
+      product: "ethyl-acetate", condition: "常温",
+      equation: "CH₃COCl + C₂H₅OH → CH₃COOC₂H₅"
+    },
+    {
+      id: "benzene-hydrogenation", type: "加成", scope: "inter",
+      a: { molecule: "benzene", site: "arene" }, b: { molecule: "hydrogen", site: "h-h" },
+      product: "cyclohexane", condition: "Ni、加热、加压",
+      equation: "C₆H₆ + 3H₂ → C₆H₁₂"
+    },
+    {
+      id: "phenol-hydrogenation", type: "加成", scope: "inter",
+      a: { molecule: "phenol", site: "arene" }, b: { molecule: "hydrogen", site: "h-h" },
+      product: "cyclohexanol", condition: "Ni、加热、加压",
+      equation: "C₆H₅OH + 3H₂ → C₆H₁₁OH"
+    },
+    {
+      id: "acetone-grignard", type: "加成", scope: "inter",
+      a: { molecule: "acetone", site: "c=o" }, b: { molecule: "grignard", site: "c-mgbr" },
+      product: "tert-butanol", condition: "无水乙醚、后酸化",
+      equation: "CH₃COCH₃ + CH₃MgBr → (CH₃)₃COH"
+    },
+    {
+      id: "nitrobenzene-reduction", type: "还原", scope: "inter",
+      a: { molecule: "nitrobenzene", site: "no2" }, b: { molecule: "hydrogen", site: "h-h" },
+      product: "aniline", condition: "Fe/HCl 或 H₂/Ni、加热",
+      equation: "C₆H₅NO₂ + H₂ → C₆H₅NH₂"
+    },
+    {
+      id: "toluene-oxidation", type: "氧化", scope: "inter",
+      a: { molecule: "toluene", site: "ar-ch" }, b: { molecule: "oxygen", site: "o=o" },
+      product: "benzoic-acid", condition: "酸性 KMnO₄、加热",
+      equation: "C₆H₅CH₃ + O₂ → C₆H₅COOH"
+    },
+    {
+      id: "benzoic-acid-esterification", type: "酯化", scope: "inter",
+      a: { molecule: "benzoic-acid", site: "cooh" }, b: { molecule: "ethanol", site: "oh" },
+      product: "ethyl-benzoate", condition: "浓硫酸、加热",
+      equation: "C₆H₅COOH + C₂H₅OH → C₆H₅COOC₂H₅"
+    },
+    {
+      id: "diazonium-hydrolysis", type: "水解", scope: "inter",
+      a: { molecule: "benzene-diazonium", site: "diazonium" }, b: { molecule: "water", site: "h-oh" },
+      product: "phenol", condition: "加热",
+      equation: "C₆H₅N₂⁺ + H₂O → C₆H₅OH"
+    },
+    {
+      id: "chlorobenzene-hydrolysis", type: "水解", scope: "inter",
+      a: { molecule: "chlorobenzene", site: "ar-cl" }, b: { molecule: "water", site: "h-oh" },
+      product: "phenol", condition: "NaOH、高温高压",
+      equation: "C₆H₅Cl + H₂O → C₆H₅OH"
+    },
+    {
+      id: "acetyl-chloride-hydrolysis", type: "水解", scope: "inter",
+      a: { molecule: "acetyl-chloride", site: "co-cl" }, b: { molecule: "water", site: "h-oh" },
+      product: "acetic-acid", condition: "常温",
+      equation: "CH₃COCl + H₂O → CH₃COOH"
+    },
+    {
+      id: "acetamide-hydrolysis", type: "水解", scope: "inter",
+      a: { molecule: "acetamide", site: "amide" }, b: { molecule: "water", site: "h-oh" },
+      product: "acetic-acid", condition: "稀酸或碱、加热",
+      equation: "CH₃CONH₂ + H₂O → CH₃COOH"
+    },
+    {
+      id: "aniline-diazotization", type: "重氮化", scope: "inter",
+      a: { molecule: "aniline", site: "nh2" }, b: { molecule: "nitrous-acid", site: "hno2" },
+      product: "benzene-diazonium", condition: "0–5℃、HCl",
+      equation: "C₆H₅NH₂ + HNO₂ → C₆H₅N₂⁺"
+    },
+    {
+      id: "acetaldehyde-aldol", type: "缩合", scope: "inter",
+      a: { molecule: "acetaldehyde", site: "alpha-ch" }, b: { molecule: "acetaldehyde", site: "cho" },
+      product: "aldol", condition: "稀碱、加热",
+      equation: "2 CH₃CHO → CH₃CH(OH)CH₂CHO"
+    },
+    {
+      id: "ethyl-acetate-claisen", type: "缩合", scope: "inter",
+      a: { molecule: "ethyl-acetate", site: "alpha-ch" }, b: { molecule: "ethyl-acetate", site: "ester" },
+      product: "ethyl-acetoacetate", condition: "强碱（NaOC₂H₅）、加热",
+      equation: "2 CH₃COOC₂H₅ → CH₃COCH₂COOC₂H₅"
+    },
+    {
+      id: "aldol-dehydration", type: "消去", scope: "intra", molecule: "aldol", sites: ["oh", "beta-ch"],
+      product: "crotonaldehyde", condition: "浓硫酸、加热",
+      equation: "CH₃CH(OH)CH₂CHO → CH₃CH=CHCHO"
+    },
+    {
+      id: "tert-butanol-dehydration", type: "消去", scope: "intra", molecule: "tert-butanol", sites: ["oh", "beta-ch"],
+      product: "isobutene", condition: "浓硫酸、加热",
+      equation: "(CH₃)₃COH → (CH₃)₂C=CH₂"
     }
   ];
 })(window.ChemLab);
