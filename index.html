@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="面向高二有机化学的多起点合成闯关练习。选择两个反应位点，判断反应类型，亲手完成合成路线。">
+  <title>键合 · 有机合成闯关</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2316786e'/%3E%3Cpath d='M11 13 20 8l9 5v11l-9 5-9-5V13Z' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <button class="brand" id="home-button" type="button" aria-label="返回关卡地图">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M11 12.5 20 7l9 5.5v10L20 28l-9-5.5v-10Z" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="11" cy="12.5" r="3.2" fill="currentColor"/>
+          <circle cx="29" cy="22.5" r="3.2" fill="currentColor"/>
+          <path d="m14 24 12-12" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+      </span>
+      <span><strong>键合</strong><small>ORGANIC LAB</small></span>
+    </button>
+    <div class="header-tags" aria-label="产品特点">
+      <span>高二 · 选修有机</span>
+      <span class="calm-tag"><i></i>自主探索，不计时</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="level-screen" class="screen level-screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">SYNTHESIS TRAINING / 01</p>
+          <h1>让每一次成键，<br><em>都由你决定。</em></h1>
+          <p class="hero-description">不背现成路线。观察结构、选择两个反应位点，<br class="desktop-break">判断反应类型，把原料一步步变成目标产物。</p>
+          <div class="hero-actions">
+            <button id="continue-button" class="primary-button" type="button">开始第一关<span aria-hidden="true">→</span></button>
+            <span id="progress-copy">已完成 0 / 8 关</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-label">REACTION STUDY</div>
+          <div class="visual-formula">
+            <span>CH<sub>2</sub>=CH<sub>2</sub></span><b>＋</b><span>H—OH</span>
+          </div>
+          <div class="visual-arrow"><i></i><span>你来判断</span><i></i></div>
+          <div class="visual-product">CH<sub>3</sub>—CH<sub>2</sub>—<mark>OH</mark></div>
+          <div class="visual-caption"><span>两个位点</span><span>一种判断</span><span>一步产物</span></div>
+        </div>
+      </div>
+
+      <div class="level-heading">
+        <div><p class="eyebrow">CHAPTER MAP</p><h2>合成练习册</h2></div>
+        <p>逐关解锁 · 可重复练习 · 只记录成功步数</p>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+
+      <details class="how-to-play">
+        <summary><span>第一次实验？查看操作说明</span><b>＋</b></summary>
+        <div class="instruction-grid">
+          <div><span>01</span><h3>点亮两个位点</h3><p>点击结构式中高亮的官能团或关键键。可以在两个分子间选择，也可以在同一分子内选择。</p></div>
+          <div><span>02</span><h3>判断反应类型</h3><p>九类反应始终完整显示。前四关会提示两个位点能否反应，后四关需要你自己判断，错误尝试不扣分。</p></div>
+          <div><span>03</span><h3>让产物继续反应</h3><p>成立的主产物会进入题板，成为下一步的原料。每关题板都混有多余物质，它们同样能发生反应，但多数通向死路。</p></div>
+        </div>
+      </details>
+      <footer class="level-footer"><span>结构按教材主产物呈现，聚合反应以链段示意。</span><button id="reset-progress" type="button">清除本地进度</button></footer>
+    </section>
+
+    <section id="game-screen" class="screen game-screen" hidden>
+      <div class="game-heading">
+        <button id="back-button" class="icon-button" type="button" aria-label="返回关卡地图">←</button>
+        <div><p id="level-kicker" class="eyebrow"></p><h1 id="level-title"></h1></div>
+        <div class="step-counter"><span id="step-count">0</span><small>成功步</small></div>
+      </div>
+
+      <div class="game-layout">
+        <aside class="side-panel route-panel">
+          <section class="target-section">
+            <div class="panel-label"><span>目标产物</span><i>TARGET</i></div>
+            <h2 id="target-name"></h2>
+            <div id="target-structure" class="target-structure"></div>
+          </section>
+          <section class="route-section">
+            <div class="panel-label"><span>合成路线</span><i id="route-count">0 STEPS</i></div>
+            <div id="route-empty" class="route-empty"><span>⌁</span><p>路线从这里开始。<br>每次成功反应都会留下记录。</p></div>
+            <ol id="route-list" class="route-list"></ol>
+          </section>
+          <div class="route-actions">
+            <button id="undo-button" type="button" disabled>↶ 撤回一步</button>
+            <button id="restart-button" type="button">重置本关</button>
+          </div>
+        </aside>
+
+        <section class="board-panel">
+          <div class="board-toolbar">
+            <div><span class="status-dot"></span><strong>实验题板</strong><small id="start-label"></small></div>
+            <button id="clear-selection" type="button">清空选择</button>
+          </div>
+          <div id="feedback" class="feedback neutral" role="status" aria-live="polite">
+            <span class="feedback-icon">i</span>
+            <div><strong id="feedback-title">先选择一个反应位点</strong><p id="feedback-text">点击结构式中浅绿色高亮的区域，开始这一步反应。</p></div>
+          </div>
+          <div id="molecule-board" class="molecule-board"></div>
+          <div class="board-footnote"><span>高亮区域 = 可选择的官能团／关键键</span><span>副产物与产率不展开</span></div>
+        </section>
+
+        <aside class="side-panel reaction-panel">
+          <div class="panel-label"><span>反应面板</span><i>REACTION</i></div>
+          <h2>这一步会发生什么？</h2>
+          <div id="selection-summary" class="selection-summary"></div>
+          <div class="reaction-divider"><span>选择反应类型</span></div>
+          <div id="reaction-types" class="reaction-types"></div>
+          <p class="reaction-note">选项始终完整显示。判断错误可无限重试，不会消耗步数。</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="start-dialog" class="lab-dialog">
+    <button class="dialog-close" data-close="start-dialog" type="button" aria-label="关闭">×</button>
+    <p class="eyebrow" id="start-kicker"></p>
+    <h2 id="start-title"></h2>
+    <p id="start-description" class="dialog-description"></p>
+    <div class="dialog-target"><span>本关目标</span><strong id="start-target-name"></strong><div id="start-target-structure"></div></div>
+    <p class="start-choice-label">选择合成起点</p>
+    <div id="start-options" class="start-options"></div>
+  </dialog>
+
+  <dialog id="win-dialog" class="lab-dialog win-dialog">
+    <div class="win-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m14 25 7 7 14-17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.5"/></svg></div>
+    <p class="eyebrow">SYNTHESIS COMPLETE</p>
+    <h2>目标产物已生成</h2>
+    <p id="win-product" class="win-product"></p>
+    <p id="win-copy" class="dialog-description"></p>
+    <div class="win-actions"><button id="replay-button" type="button">再练一次</button><button id="next-level-button" class="primary-button" type="button">下一关 →</button></div>
+    <button id="win-home-button" class="text-button" type="button">返回关卡地图</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
