@@ -431,6 +431,70 @@ h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; padding: 0; }
 .help-block { margin-top: 18px; padding: 14px 16px; border-radius: 10px; background: #f6f7f9; font-size: 13px; color: var(--ink-soft); line-height: 1.9; }
 .help-block b { color: var(--ink); font-weight: 600; }
 
+/* ---------- 背景音乐开关 ---------- */
+.bgm-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, .92);
+  color: var(--ink-soft);
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(37, 40, 45, .08);
+  backdrop-filter: blur(6px);
+  transition: border-color .15s, color .15s, background .15s;
+}
+
+.bgm-toggle:hover { border-color: var(--accent); color: var(--accent-deep); }
+.bgm-toggle.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); }
+.bgm-toggle.is-off { color: var(--ink-faint); }
+.bgm-toggle.is-waiting {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  animation: bgm-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes bgm-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(47, 111, 237, .32), 0 4px 14px rgba(37, 40, 45, .08); }
+  50% { box-shadow: 0 0 0 6px rgba(47, 111, 237, 0), 0 4px 14px rgba(37, 40, 45, .08); }
+}
+
+.bgm-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  z-index: 55;
+  transform: translate(-50%, 8px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(47, 111, 237, .32);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+
+.bgm-hint.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  animation: bgm-hint-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes bgm-hint-pulse {
+  0%, 100% { box-shadow: 0 10px 26px rgba(47, 111, 237, .32); }
+  50% { box-shadow: 0 10px 26px rgba(47, 111, 237, .32), 0 0 0 8px rgba(47, 111, 237, .14); }
+}
+
 /* ---------- 动画 ---------- */
 @keyframes card-in {
   from { opacity: 0; transform: translateY(6px); }
