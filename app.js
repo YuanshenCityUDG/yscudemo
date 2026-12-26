@@ -582,12 +582,14 @@ function attemptReaction(type) {
   const matchingRules = getMatchingRules();
   if (!matchingRules.length) {
     setFeedback("error", "这两个反应位点之间不发生反应", "题板保持原样。换一对位点再试试，本次尝试不计步数。");
+    SoundKit.error();
     renderFeedback();
     return;
   }
   const rule = matchingRules.find(item => item.type === type);
   if (!rule) {
     setFeedback("error", `这一步不是${type}反应，再想想`, "两个位点仍然保留，题板和已有路线都没有改变。 ");
+    SoundKit.error();
     renderFeedback();
     return;
   }
@@ -608,6 +610,7 @@ function attemptReaction(type) {
   });
   state.selection = [];
   setFeedback("success", `${type}反应成立`, `生成了${MOLECULES[rule.product].name}。教材条件已补充到左侧路线记录中。`);
+  SoundKit.success();
   renderGame();
 
   const level = LEVELS[state.levelIndex];
@@ -626,6 +629,7 @@ function completeLevel(level) {
   window.setTimeout(() => {
     const dialog = document.getElementById("win-dialog");
     if (!dialog.open) dialog.showModal();
+    SoundKit.win();
   }, 450);
 }
 
@@ -833,6 +837,323 @@ document.addEventListener("keydown", event => {
     clearSelection();
   }
 });
+
+/* ---------- 背景：浮动化学键线式 ---------- */
+const BOND_SHAPES = [
+  // 苯环
+  '<svg viewBox="0 0 140 140"><polygon points="70,16 116,42 116,94 70,120 24,94 24,42"/><circle cx="70" cy="68" r="27"/></svg>',
+  // 锯齿碳链
+  '<svg viewBox="0 0 140 140"><polyline points="8,98 32,64 56,98 80,64 104,98 128,64"/></svg>',
+  // 环与侧链
+  '<svg viewBox="0 0 140 140"><polygon points="52,52 80,68 80,100 52,116 24,100 24,68"/><polyline points="80,68 108,52 132,68"/></svg>',
+  // 碳碳双键片段
+  '<svg viewBox="0 0 140 140"><line x1="16" y1="96" x2="64" y2="36"/><line x1="28" y1="102" x2="76" y2="42"/><line x1="64" y1="36" x2="120" y2="60"/></svg>',
+  // 碳碳三键片段
+  '<svg viewBox="0 0 140 140"><line x1="26" y1="70" x2="40" y2="70"/><line x1="40" y1="30" x2="40" y2="110"/><line x1="52" y1="30" x2="52" y2="110"/><line x1="64" y1="30" x2="64" y2="110"/><polyline points="78,110 102,80 126,110"/></svg>',
+  // 酯基片段
+  '<svg viewBox="0 0 140 140"><polyline points="8,92 32,64 56,92"/><line x1="56" y1="92" x2="72" y2="70"/><text x="76" y="58">O</text><line x1="88" y1="66" x2="104" y2="92"/><polyline points="104,92 122,64 136,84"/></svg>',
+  // 稠环
+  '<svg viewBox="0 0 140 140"><polygon points="46,24 82,44 82,84 46,104 10,84 10,44"/><polygon points="82,44 118,24 132,44 132,84 118,104 82,84"/><circle cx="46" cy="64" r="18"/></svg>',
+  // 羟基片段
+  '<svg viewBox="0 0 140 140"><polyline points="10,96 34,66 58,96 82,66 100,84"/><text x="104" y="96">OH</text></svg>'
+];
+
+const BOND_LAYOUT = [
+  { left: 1, top: 8, size: 250, rot: -10, dur: 46, delay: -4, dx: 28, dy: -22 },
+  { left: 77, top: 4, size: 280, rot: 12, dur: 52, delay: -12, dx: -30, dy: 26, tone: "cyan" },
+  { left: 88, top: 42, size: 205, rot: -6, dur: 40, delay: -20, dx: -24, dy: -30 },
+  { left: 4, top: 55, size: 255, rot: 8, dur: 48, delay: -8, dx: 30, dy: 20, tone: "amber" },
+  { left: 45, top: 79, size: 220, rot: -14, dur: 44, delay: -16, dx: -26, dy: -24, tone: "cyan" },
+  { left: 31, top: 28, size: 160, rot: 18, dur: 36, delay: -2, dx: 18, dy: 24 },
+  { left: 66, top: 67, size: 185, rot: -4, dur: 42, delay: -26, dx: -20, dy: -18, tone: "amber" },
+  { left: 12, top: 86, size: 195, rot: 14, dur: 50, delay: -30, dx: 24, dy: -20 },
+  { left: 91, top: 81, size: 170, rot: -18, dur: 38, delay: -6, dx: -18, dy: 22, tone: "cyan" }
+];
+
+function renderBackgroundBonds() {
+  const layer = document.getElementById("bg-bonds");
+  if (!layer) return;
+  layer.innerHTML = BOND_LAYOUT.map((item, index) => {
+    const tone = item.tone ? ` bond-${item.tone}` : "";
+    return `<div class="bond${tone}" style="left:${item.left}%;top:${item.top}%;width:${item.size}px;--rot:${item.rot}deg;--dur:${item.dur}s;--delay:${item.delay}s;--dx:${item.dx}px;--dy:${item.dy}px">${BOND_SHAPES[index % BOND_SHAPES.length]}</div>`;
+  }).join("");
+}
+
+/* ---------- 声音：生成式背景音乐与界面音效 ---------- */
+const AUDIO_STORAGE_KEY = "organic-synthesis-audio-v1";
+
+const SoundKit = (() => {
+  const prefs = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(AUDIO_STORAGE_KEY) || "{}");
+      return { music: saved.music !== false, sfx: saved.sfx !== false };
+    } catch {
+      return { music: true, sfx: true };
+    }
+  })();
+
+  const CHORDS = [
+    [110.00, 164.81, 261.63, 329.63],
+    [87.31, 174.61, 220.00, 329.63],
+    [130.81, 196.00, 261.63, 392.00],
+    [98.00, 146.83, 246.94, 293.66]
+  ];
+  const MELODY = [440.00, 523.25, 587.33, 659.25, 783.99];
+
+  let ctx = null;
+  let master = null;
+  let musicBus = null;
+  let sfxBus = null;
+  let timer = null;
+  let nextBar = 0;
+  let bar = 0;
+  const voices = [];
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(AUDIO_STORAGE_KEY, JSON.stringify(prefs));
+    } catch {
+      return;
+    }
+  }
+
+  function impulse(seconds, decay) {
+    const rate = ctx.sampleRate;
+    const length = Math.floor(rate * seconds);
+    const buffer = ctx.createBuffer(2, length, rate);
+    for (let channel = 0; channel < 2; channel++) {
+      const data = buffer.getChannelData(channel);
+      for (let i = 0; i < length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+      }
+    }
+    return buffer;
+  }
+
+  function ensure() {
+    if (ctx) {
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return null;
+    ctx = new AudioCtor();
+    master = ctx.createGain();
+    master.gain.value = 0.85;
+    master.connect(ctx.destination);
+
+    const reverb = ctx.createConvolver();
+    reverb.buffer = impulse(2.6, 2.4);
+    const wet = ctx.createGain();
+    wet.gain.value = 0.5;
+    reverb.connect(wet);
+    wet.connect(master);
+
+    musicBus = ctx.createGain();
+    musicBus.gain.value = 0.0001;
+    musicBus.connect(master);
+    musicBus.connect(reverb);
+
+    sfxBus = ctx.createGain();
+    sfxBus.gain.value = 0.9;
+    sfxBus.connect(master);
+    sfxBus.connect(reverb);
+    return ctx;
+  }
+
+  function track(osc) {
+    voices.push(osc);
+    osc.addEventListener("ended", () => {
+      const index = voices.indexOf(osc);
+      if (index >= 0) voices.splice(index, 1);
+    });
+  }
+
+  function playPad(freqs, start, duration) {
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(620, start);
+    filter.frequency.linearRampToValueAtTime(1500, start + duration * 0.45);
+    filter.frequency.linearRampToValueAtTime(700, start + duration);
+    filter.Q.value = 1.1;
+
+    const envelope = ctx.createGain();
+    envelope.gain.setValueAtTime(0.0001, start);
+    envelope.gain.linearRampToValueAtTime(0.1, start + 3.4);
+    envelope.gain.linearRampToValueAtTime(0.0001, start + duration);
+    filter.connect(envelope);
+    envelope.connect(musicBus);
+
+    freqs.forEach((freq, index) => {
+      const osc = ctx.createOscillator();
+      osc.type = index === 0 ? "triangle" : "sine";
+      osc.frequency.value = freq;
+      osc.detune.value = index % 2 ? 7 : -7;
+      osc.connect(filter);
+      osc.start(start);
+      osc.stop(start + duration + 0.1);
+      track(osc);
+    });
+  }
+
+  function playBell(freq, start) {
+    const osc = ctx.createOscillator();
+    const envelope = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    envelope.gain.setValueAtTime(0.0001, start);
+    envelope.gain.exponentialRampToValueAtTime(0.045, start + 0.03);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, start + 3.6);
+    osc.connect(envelope);
+    envelope.connect(musicBus);
+    osc.start(start);
+    osc.stop(start + 3.8);
+    track(osc);
+  }
+
+  function scheduleBar() {
+    if (!ctx || !prefs.music) return;
+    if (nextBar < ctx.currentTime) nextBar = ctx.currentTime + 0.1;
+    playPad(CHORDS[bar % CHORDS.length], nextBar, 9);
+    const bellCount = 1 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < bellCount; i++) {
+      playBell(MELODY[Math.floor(Math.random() * MELODY.length)], nextBar + 1.6 + Math.random() * 5.6);
+    }
+    bar += 1;
+    nextBar += 8;
+  }
+
+  function startMusic() {
+    if (!prefs.music || !ensure()) return;
+    if (timer) return;
+    const now = ctx.currentTime;
+    musicBus.gain.cancelScheduledValues(now);
+    musicBus.gain.setValueAtTime(0.0001, now);
+    musicBus.gain.exponentialRampToValueAtTime(0.46, now + 2.4);
+    nextBar = now + 0.15;
+    bar = 0;
+    scheduleBar();
+    timer = window.setInterval(scheduleBar, 7200);
+  }
+
+  function stopMusic() {
+    if (!ctx) return;
+    if (timer) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+    const now = ctx.currentTime;
+    musicBus.gain.cancelScheduledValues(now);
+    musicBus.gain.setValueAtTime(Math.max(musicBus.gain.value, 0.0001), now);
+    musicBus.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+    voices.slice().forEach(osc => {
+      try {
+        osc.stop(now + 1.3);
+      } catch {
+        return;
+      }
+    });
+  }
+
+  function tone({ freq, to = null, type = "triangle", gain = 0.05, attack = 0.006, decay = 0.12, delay = 0 }) {
+    if (!prefs.sfx || !ensure()) return;
+    const start = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const envelope = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, start);
+    if (to) osc.frequency.exponentialRampToValueAtTime(to, start + decay);
+    envelope.gain.setValueAtTime(0.0001, start);
+    envelope.gain.exponentialRampToValueAtTime(gain, start + attack);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, start + decay);
+    osc.connect(envelope);
+    envelope.connect(sfxBus);
+    osc.start(start);
+    osc.stop(start + decay + 0.05);
+  }
+
+  function click() {
+    tone({ freq: 540, to: 430, gain: 0.035, decay: 0.075 });
+  }
+
+  function tick() {
+    tone({ freq: 920, to: 1240, type: "sine", gain: 0.045, decay: 0.1 });
+  }
+
+  function success() {
+    [523.25, 659.25, 783.99].forEach((freq, index) => {
+      tone({ freq, type: "sine", gain: 0.05, decay: 0.42, delay: 0.02 + index * 0.075 });
+    });
+  }
+
+  function error() {
+    tone({ freq: 240, to: 170, gain: 0.045, decay: 0.2 });
+    tone({ freq: 190, to: 140, gain: 0.04, decay: 0.24, delay: 0.1 });
+  }
+
+  function win() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, index) => {
+      tone({ freq, type: "sine", gain: 0.05, decay: 0.9, delay: index * 0.12 });
+    });
+  }
+
+  function toggleMusic() {
+    prefs.music = !prefs.music;
+    savePrefs();
+    if (prefs.music) {
+      startMusic();
+    } else {
+      stopMusic();
+    }
+    return prefs.music;
+  }
+
+  function toggleSfx() {
+    prefs.sfx = !prefs.sfx;
+    savePrefs();
+    if (prefs.sfx) tone({ freq: 700, to: 940, type: "sine", gain: 0.045, decay: 0.14 });
+    return prefs.sfx;
+  }
+
+  function unlock() {
+    if (!ensure()) return;
+    if (prefs.music) startMusic();
+  }
+
+  return { prefs, unlock, click, tick, success, error, win, toggleMusic, toggleSfx };
+})();
+
+function syncAudioButtons() {
+  document.getElementById("music-toggle").setAttribute("aria-pressed", String(SoundKit.prefs.music));
+  document.getElementById("sfx-toggle").setAttribute("aria-pressed", String(SoundKit.prefs.sfx));
+}
+
+document.getElementById("music-toggle").addEventListener("click", () => {
+  SoundKit.toggleMusic();
+  syncAudioButtons();
+});
+
+document.getElementById("sfx-toggle").addEventListener("click", () => {
+  SoundKit.toggleSfx();
+  syncAudioButtons();
+});
+
+["pointerdown", "keydown"].forEach(eventType => {
+  document.addEventListener(eventType, () => SoundKit.unlock(), { once: true });
+});
+
+document.addEventListener("click", event => {
+  const control = event.target.closest("button, summary");
+  if (!control) return;
+  if (control.classList.contains("formula-site")) {
+    SoundKit.tick();
+  } else {
+    SoundKit.click();
+  }
+}, true);
+
+renderBackgroundBonds();
+syncAudioButtons();
 
 initializeReactionPanel();
 renderLevelGrid();

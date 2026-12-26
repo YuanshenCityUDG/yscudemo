@@ -4,11 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="面向高二有机化学的多起点合成闯关练习。选择两个反应位点，判断反应类型，亲手完成合成路线。">
+  <meta name="theme-color" content="#04070f">
   <title>键合 · 有机合成闯关</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2316786e'/%3E%3Cpath d='M11 13 20 8l9 5v11l-9 5-9-5V13Z' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a1830'/%3E%3Cpath d='M11 13 20 8l9 5v11l-9 5-9-5V13Z' fill='none' stroke='%233fe0d0' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div id="bg-bonds" class="bg-bonds"></div>
+  </div>
+
   <header class="site-header">
     <button class="brand" id="home-button" type="button" aria-label="返回关卡地图">
       <span class="brand-mark" aria-hidden="true">
@@ -21,9 +28,15 @@
       </span>
       <span><strong>键合</strong><small>ORGANIC LAB</small></span>
     </button>
-    <div class="header-tags" aria-label="产品特点">
-      <span>高二 · 选修有机</span>
-      <span class="calm-tag"><i></i>自主探索，不计时</span>
+    <div class="header-right">
+      <div class="header-tags" aria-label="产品特点">
+        <span>高二 · 选修有机</span>
+        <span class="calm-tag"><i></i>自主探索，不计时</span>
+      </div>
+      <div class="audio-controls" aria-label="声音控制">
+        <button id="music-toggle" class="audio-toggle" type="button" aria-pressed="true" title="开关背景音乐">音乐</button>
+        <button id="sfx-toggle" class="audio-toggle" type="button" aria-pressed="true" title="开关界面音效">音效</button>
+      </div>
     </div>
   </header>
 
