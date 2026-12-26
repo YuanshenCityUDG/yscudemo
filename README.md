@@ -1,5 +1,8 @@
 # 一个简单的有机化学合成小游戏
 
+## Warning: This branch is ** deprecated ** .
+## 警告：当前分支已被 ** 弃用 ** 。
+
 > 项目分支说明：本项目各个分支 ** 极其混乱 ** ，各个分支的作用如下：
 > 
 > - main: 项目主分支，采用[@DFs-Git](https://github.com/DFs-Git)的实现， ** 曾经经历过 ` git push --force ` 重置 ** ，因此历史提交记录并不完整。在提交[e0f737c](https://github.com/YuanshenCityUDG/yscudemo/commit/e0f737c3122303b02b894ae7476844c468a8a23d)之前的完整历史记录可参考分支dev/init、wyr和xiao。
