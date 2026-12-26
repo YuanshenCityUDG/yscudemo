@@ -1,5 +1,6 @@
 import { loadLevel } from './dataLoader.js';
 import { getSubstance, setData, startLevel, state } from './state.js';
+import { initBGM } from './audio.js';
 import { runBoot } from './scenes/boot.js';
 import { mountMenu } from './scenes/menu.js';
 import { mountGame } from './scenes/game.js';
@@ -8,6 +9,8 @@ import { helpHTML } from './scenes/help.js';
 
 const app = document.getElementById('app');
 const overlayRoot = document.getElementById('overlay-root');
+
+initBGM();
 
 function closeOverlay() {
   overlayRoot.innerHTML = '';
