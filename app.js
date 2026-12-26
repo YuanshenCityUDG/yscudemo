@@ -273,49 +273,49 @@ const REACTIONS = [
 
 const LEVELS = [
   {
-    id: "aldehyde-two-step", title: "两步抵达", tag: "2 步 · 入门", hint: "full",
+    id: "aldehyde-two-step", title: "两步抵达", tag: "2 步 · 入门", hint: "full", par: 2,
     description: "用乙烯、水和氧气合成乙醛。先想清楚每一步需要哪两种物质。",
     target: "acetaldehyde",
     starts: [{ id: "alkene", label: "从乙烯出发", items: ["ethylene", "water", "oxygen", "bromine", "hbr"] }]
   },
   {
-    id: "acid-chain", title: "连续氧化", tag: "3 步 · 多步合成", hint: "full",
+    id: "acid-chain", title: "连续氧化", tag: "3 步 · 多步合成", hint: "full", par: 3,
     description: "从乙烯制取乙酸。题板上有两份氧气，想清楚它们分别用在哪一步。",
     target: "acetic-acid",
     starts: [{ id: "alkene", label: "从乙烯出发", items: ["ethylene", "water", "oxygen", "oxygen", "hbr", "hydrogen"] }]
   },
   {
-    id: "glycol-chain", title: "两个碳溴键", tag: "3 步 · 卤代烃水解", hint: "full",
+    id: "glycol-chain", title: "两个碳溴键", tag: "3 步 · 卤代烃水解", hint: "full", par: 3,
     description: "以乙烯和溴为原料合成乙二醇。注意：题板上只有两份水。",
     target: "ethylene-glycol",
     starts: [{ id: "alkene", label: "从乙烯出发", items: ["ethylene", "bromine", "water", "water", "ethanol", "bromoethane"] }]
   },
   {
-    id: "ester-fork", title: "酯化之前", tag: "2–3 步 · 多路线", hint: "full",
+    id: "ester-fork", title: "酯化之前", tag: "2–3 步 · 多路线", hint: "full", par: 2,
     description: "合成乙酸乙酯。题板上的溴化氢会让路线变长，也可能把你带偏。",
     target: "ethyl-acetate",
     starts: [{ id: "alkene", label: "从乙烯出发", items: ["ethylene", "water", "hbr", "acetic-acid", "oxygen", "hydrogen"] }]
   },
   {
-    id: "haloalkane-branch", title: "从溴乙烷出发", tag: "3 步 · 关闭即时判定", hint: "late",
+    id: "haloalkane-branch", title: "从溴乙烷出发", tag: "3 步 · 关闭即时判定", hint: "late", par: 3,
     description: "从溴乙烷制取乙酸。从这一关开始，系统不再提前告诉你两个位点能否反应。",
     target: "acetic-acid",
     starts: [{ id: "halo", label: "从溴乙烷出发", items: ["bromoethane", "water", "oxygen", "oxygen", "hydrogen-chloride", "hbr"] }]
   },
   {
-    id: "five-step-ester", title: "五步成酯", tag: "5 步 · 路线规划", hint: "late",
+    id: "five-step-ester", title: "五步成酯", tag: "5 步 · 路线规划", hint: "late", par: 5,
     description: "只用两份乙烯、两份水和两份氧气合成乙酸乙酯。原料刚好够用，顺序错了就会卡住。",
     target: "ethyl-acetate",
     starts: [{ id: "alkene", label: "从两份乙烯出发", items: ["ethylene", "ethylene", "water", "water", "oxygen", "oxygen", "hydrogen", "hydrogen-chloride"] }]
   },
   {
-    id: "vinyl-route", title: "先造单体", tag: "3 步 · 加成与加聚", hint: "late",
+    id: "vinyl-route", title: "先造单体", tag: "3 步 · 加成与加聚", hint: "late", par: 3,
     description: "用两份乙炔和两份氯化氢制备聚氯乙烯链段。先得到两份单体，再让它们连成链。",
     target: "pvc-segment",
     starts: [{ id: "alkyne", label: "从两份乙炔出发", items: ["acetylene", "acetylene", "hydrogen-chloride", "hydrogen-chloride", "ethanol", "acetic-acid"] }]
   },
   {
-    id: "pet-route", title: "自制二元醇", tag: "4 步 · 综合", hint: "late",
+    id: "pet-route", title: "自制二元醇", tag: "4 步 · 综合", hint: "late", par: 4,
     description: "从乙烯出发，先自制聚酯所需的二元醇，再与对苯二甲酸缩聚。题板上的溴化氢要慎用。",
     target: "pet-segment",
     starts: [{ id: "alkene", label: "从乙烯出发", items: ["ethylene", "bromine", "water", "water", "terephthalic-acid", "hbr", "oxygen", "hydrogen"] }]
@@ -343,9 +343,12 @@ function createEmptyState() {
 function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    return { completed: saved.completed && typeof saved.completed === "object" ? saved.completed : {} };
+    return {
+      completed: saved.completed && typeof saved.completed === "object" ? saved.completed : {},
+      unlockedAll: saved.unlockedAll === true
+    };
   } catch {
-    return { completed: {} };
+    return { completed: {}, unlockedAll: false };
   }
 }
 
@@ -409,7 +412,9 @@ function applyReaction(rule, details) {
 }
 
 function isUnlocked(index) {
-  return index === 0 || Boolean(progress.completed[LEVELS[index - 1].id]);
+  return index === 0 || progress.unlockedAll === true ||
+    progress.completed[LEVELS[index].id] !== undefined ||
+    Boolean(progress.completed[LEVELS[index - 1].id]);
 }
 
 function completedCount() {
@@ -461,8 +466,36 @@ function renderLevelGrid() {
   continueButton.innerHTML = `${completedCount() ? "继续下一关" : "开始第一关"}<span aria-hidden="true">→</span>`;
 }
 
-function openLevel(index) {
-  if (!isUnlocked(index)) return;
+function renderDevPanel() {
+  document.getElementById("dev-level-list").innerHTML = LEVELS.map((level, index) => {
+    const saved = progress.completed[level.id];
+    const completed = saved !== undefined;
+    const steps = completed ? saved : level.par;
+    return `<div class="dev-row" data-level="${index}">
+      <span class="dev-index">${String(index + 1).padStart(2, "0")}</span>
+      <span class="dev-title">${level.title}</span>
+      <label class="dev-check"><input type="checkbox" data-dev-complete ${completed ? "checked" : ""}> 已通关</label>
+      <label class="dev-steps">步数 <input type="number" min="1" max="99" inputmode="numeric" data-dev-steps value="${steps}" ${completed ? "" : "disabled"}></label>
+      <button class="dev-enter" type="button" data-dev-enter>进入</button>
+    </div>`;
+  }).join("");
+  const unlockButton = document.getElementById("dev-unlock-all");
+  unlockButton.classList.toggle("active", progress.unlockedAll === true);
+  unlockButton.textContent = progress.unlockedAll === true ? "取消全解锁" : "全部解锁";
+}
+
+function toggleDevPanel() {
+  const dialog = document.getElementById("dev-dialog");
+  if (dialog.open) {
+    dialog.close();
+    return;
+  }
+  renderDevPanel();
+  dialog.showModal();
+}
+
+function openLevel(index, force = false) {
+  if (!force && !isUnlocked(index)) return;
   const level = LEVELS[index];
   document.getElementById("start-kicker").textContent = `LEVEL ${String(index + 1).padStart(2, "0")} / ${level.tag}`;
   document.getElementById("start-title").textContent = level.title;
@@ -729,9 +762,69 @@ document.querySelectorAll("[data-close]").forEach(button => {
 
 document.getElementById("reset-progress").addEventListener("click", () => {
   if (!completedCount() || window.confirm("确定清除全部关卡的本地通关记录吗？")) {
-    progress = { completed: {} };
+    progress = { completed: {}, unlockedAll: false };
     saveProgress();
     renderLevelGrid();
+  }
+});
+
+function commitDevChange() {
+  saveProgress();
+  renderLevelGrid();
+}
+
+document.getElementById("dev-level-list").addEventListener("change", event => {
+  const row = event.target.closest("[data-level]");
+  if (!row) return;
+  const level = LEVELS[Number(row.dataset.level)];
+  const completeBox = row.querySelector("[data-dev-complete]");
+  const stepsInput = row.querySelector("[data-dev-steps]");
+  const value = Math.floor(Number(stepsInput.value));
+  if (event.target === completeBox) {
+    if (completeBox.checked) {
+      progress.completed[level.id] = value >= 1 ? value : level.par;
+    } else {
+      delete progress.completed[level.id];
+    }
+  } else if (event.target === stepsInput && completeBox.checked) {
+    progress.completed[level.id] = value >= 1 ? value : level.par;
+  }
+  renderDevPanel();
+  commitDevChange();
+});
+
+document.getElementById("dev-level-list").addEventListener("click", event => {
+  const button = event.target.closest("[data-dev-enter]");
+  if (!button) return;
+  const index = Number(button.closest("[data-level]").dataset.level);
+  document.getElementById("dev-dialog").close();
+  openLevel(index, true);
+});
+
+document.getElementById("dev-complete-all").addEventListener("click", () => {
+  LEVELS.forEach(level => {
+    if (progress.completed[level.id] === undefined) progress.completed[level.id] = level.par;
+  });
+  renderDevPanel();
+  commitDevChange();
+});
+
+document.getElementById("dev-unlock-all").addEventListener("click", () => {
+  progress.unlockedAll = progress.unlockedAll !== true;
+  renderDevPanel();
+  commitDevChange();
+});
+
+document.getElementById("dev-clear-all").addEventListener("click", () => {
+  progress = { completed: {}, unlockedAll: false };
+  renderDevPanel();
+  commitDevChange();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "d") {
+    event.preventDefault();
+    toggleDevPanel();
   }
 });
 
@@ -743,3 +836,9 @@ document.addEventListener("keydown", event => {
 
 initializeReactionPanel();
 renderLevelGrid();
+
+if (location.hash === "#dev") {
+  renderDevPanel();
+  const devDialog = document.getElementById("dev-dialog");
+  if (!devDialog.open) devDialog.showModal();
+}

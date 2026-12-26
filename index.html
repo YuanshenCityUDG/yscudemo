@@ -137,6 +137,20 @@
     <button id="win-home-button" class="text-button" type="button">返回关卡地图</button>
   </dialog>
 
+  <dialog id="dev-dialog" class="lab-dialog dev-dialog">
+    <button class="dialog-close" data-close="dev-dialog" type="button" aria-label="关闭">×</button>
+    <p class="eyebrow">DEVELOPER MODE</p>
+    <h2>关卡进度</h2>
+    <p class="dialog-description">直接改写本机保存的通关状态与步数，修改即刻生效并写入浏览器本地存储。</p>
+    <div class="dev-actions">
+      <button id="dev-complete-all" type="button">全部通关</button>
+      <button id="dev-unlock-all" type="button">全部解锁</button>
+      <button id="dev-clear-all" type="button">全部清零</button>
+    </div>
+    <div id="dev-level-list" class="dev-level-list"></div>
+    <p class="dev-hint">Ctrl + Shift + D 随时开关此面板，也可用地址后加 #dev 打开。面板不影响正常闯关记录。</p>
+  </dialog>
+
   <script src="app.js"></script>
 </body>
 </html>
